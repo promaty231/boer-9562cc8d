@@ -1,0 +1,43 @@
+{
+  "figure_id": "example_catalyst_fig1",
+  "title": "Synthetic Catalyst Yield Comparison and Temperature Dependence (Illustrative Example)",
+  "journal_preset": "nature_double",
+  "dpi": 300,
+  "seed": 42,
+  "data_path": "cleaned_data.csv",
+  "data_note": "Illustrative synthetic dataset (n=36 trials): trial T12 has missing yield_pct ('N/A', excluded with disclosure); trial T36 (yield_pct=94.5%) is flagged as an IQR outlier in Cat-C and retained in primary plot with sensitivity check logged.",
+  "layout": {
+    "nrows": 1,
+    "ncols": 2
+  },
+  "panels": [
+    {
+      "chart_type": "box_violin_strip",
+      "title": "Yield Distribution by Catalyst Formulation",
+      "x": "catalyst",
+      "y": "yield_pct",
+      "x_label": "Catalyst formulation",
+      "y_label": "Reaction yield",
+      "y_unit": "%",
+      "palette": "okabe_ito",
+      "show_violin": true,
+      "show_points": true,
+      "show_significance": true
+    },
+    {
+      "chart_type": "scatter_regression",
+      "title": "Temperature vs. Reaction Yield Across Catalysts",
+      "x": "temperature_C",
+      "y": "yield_pct",
+      "hue": "catalyst",
+      "x_label": "Reaction temperature",
+      "x_unit": "deg C",
+      "y_label": "Reaction yield",
+      "y_unit": "%",
+      "hue_label": "Catalyst",
+      "palette": "okabe_ito",
+      "show_regression": true,
+      "annotation_loc": "upper_left"
+    }
+  ]
+}

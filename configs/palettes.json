@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Colorblind-safe, grayscale-verifiable scientific palettes and redundant visual encodings.",
+  "categorical": {
+    "okabe_ito": {
+      "label": "Okabe-Ito (8-color CVD-safe standard)",
+      "max_recommended_categories": 8,
+      "colors": [
+        "#0072B2",
+        "#D55E00",
+        "#009E73",
+        "#CC79A7",
+        "#E69F00",
+        "#56B4E9",
+        "#332288",
+        "#000000"
+      ],
+      "source": "Okabe & Ito (2008), Color Universal Design"
+    },
+    "tol_bright": {
+      "label": "Paul Tol Bright (7-color CVD-safe)",
+      "max_recommended_categories": 7,
+      "colors": [
+        "#4477AA",
+        "#EE6677",
+        "#228833",
+        "#CCBB44",
+        "#66CCEE",
+        "#AA3377",
+        "#BBBBBB"
+      ],
+      "source": "Paul Tol (2021), Colour Schemes"
+    },
+    "tol_high_contrast": {
+      "label": "Paul Tol High-Contrast (3-color, grayscale-optimal)",
+      "max_recommended_categories": 3,
+      "colors": [
+        "#004488",
+        "#DDAA33",
+        "#BB5566"
+      ],
+      "source": "Paul Tol (2021), Colour Schemes"
+    },
+    "tol_muted": {
+      "label": "Paul Tol Muted (9-color CVD-safe)",
+      "max_recommended_categories": 9,
+      "colors": [
+        "#332288",
+        "#88CCEE",
+        "#44AA99",
+        "#117733",
+        "#999933",
+        "#DDCC77",
+        "#CC6677",
+        "#882255",
+        "#AA4499"
+      ],
+      "source": "Paul Tol (2021), Colour Schemes"
+    },
+    "grayscale_print": {
+      "label": "Monochrome Print-Safe (5-level luminance)",
+      "max_recommended_categories": 5,
+      "colors": [
+        "#111111",
+        "#525252",
+        "#888888",
+        "#BDBDBD",
+        "#E0E0E0"
+      ],
+      "source": "Luminance-stepped neutral scale"
+    }
+  },
+  "sequential": {
+    "viridis": {
+      "matplotlib_cmap": "viridis",
+      "perceptually_uniform": true,
+      "cvd_safe": true,
+      "grayscale_monotonic": true
+    },
+    "cividis": {
+      "matplotlib_cmap": "cividis",
+      "perceptually_uniform": true,
+      "cvd_safe": true,
+      "grayscale_monotonic": true
+    },
+    "plasma": {
+      "matplotlib_cmap": "plasma",
+      "perceptually_uniform": true,
+      "cvd_safe": true,
+      "grayscale_monotonic": true
+    },
+    "magma": {
+      "matplotlib_cmap": "magma",
+      "perceptually_uniform": true,
+      "cvd_safe": true,
+      "grayscale_monotonic": true
+    }
+  },
+  "diverging": {
+    "rdbu_r": {
+      "matplotlib_cmap": "RdBu_r",
+      "center": 0.0,
+      "cvd_safe": true,
+      "use_case": "Correlation matrices, signed differences, residuals"
+    },
+    "puor": {
+      "matplotlib_cmap": "PuOr",
+      "center": 0.0,
+      "cvd_safe": true,
+      "use_case": "High-contrast CVD-safe signed comparisons"
+    },
+    "brbg": {
+      "matplotlib_cmap": "BrBG",
+      "center": 0.0,
+      "cvd_safe": true,
+      "use_case": "Environmental, chemical, and physical signed deviations"
+    }
+  },
+  "prohibited_colormaps": [
+    "jet",
+    "rainbow",
+    "hsv",
+    "gist_rainbow",
+    "nipy_spectral",
+    "spectral"
+  ],
+  "redundant_encodings": {
+    "markers": ["o", "s", "^", "D", "v", "P", "X", "*"],
+    "linestyles": ["-", "--", "-.", ":", [0, [5, 1]], [0, [3, 1, 1, 1]], [0, [1, 1]], [0, [5, 2, 1, 2]]],
+    "hatches": ["", "///", "...", "xxx", "\\\\\\", "+++", "---", "ooo"]
+  },
+  "accessibility_thresholds": {
+    "min_normal_delta_e": 18.0,
+    "min_cvd_delta_e_without_redundancy": 12.0,
+    "min_cvd_delta_e_with_redundancy": 6.0,
+    "min_grayscale_delta_l_without_redundancy": 10.0
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Structured scientific chart selection rules and explicit anti-pattern rejections.",
+  "rules": [
+    {
+      "id": "group_comparison_continuous",
+      "goal": "group_comparison",
+      "data_signature": "1 categorical grouping variable (2-8 levels) + 1 continuous outcome",
+      "recommended": "box_violin_strip",
+      "alternatives": ["grouped_bar_with_points", "forest_effect"],
+      "encoding_guidance": "Map category to position (x or y), outcome to common-scale position, overlay individual observations to expose sample size, bimodality, and outliers.",
+      "rejected": [
+        {
+          "chart": "bar_only_without_points",
+          "reason": "Dynamite (bar + error bar only) plots hide sample distribution, skewness, bimodality, and outliers; if bars are required, enforce zero baseline and overlay raw points."
+        },
+        {
+          "chart": "pie_chart",
+          "reason": "Pie charts encode part-to-whole angles and cannot represent continuous group distributions or uncertainty."
+        },
+        {
+          "chart": "line_chart_for_unordered_categories",
+          "reason": "Connecting unordered categories with lines implies nonexistent continuity or temporal interpolation."
+        }
+      ]
+    },
+    {
+      "id": "correlation_regression_bivariate",
+      "goal": "correlation_regression",
+      "data_signature": "2 continuous variables (+ optional categorical hue or continuous color)",
+      "recommended": "scatter_regression",
+      "alternatives": ["residual_diagnostic"],
+      "encoding_guidance": "Map predictor to x position, response to y position, group to CVD-safe color + distinct marker shape, add OLS/non-parametric trend + 95% CI ribbon + exact r/rho, R2, p, n.",
+      "rejected": [
+        {
+          "chart": "dual_axis_line_comparison",
+          "reason": "Dual-y axes allow arbitrary visual alignment or divergence depending on manual axis limits and exaggerate correlation."
+        },
+        {
+          "chart": "binned_bar_chart",
+          "reason": "Discretizing continuous variables into bars discards quantitative resolution and depends heavily on arbitrary bin edges."
+        }
+      ]
+    },
+    {
+      "id": "single_or_grouped_distribution",
+      "goal": "distribution",
+      "data_signature": "1 continuous variable (+ optional 2-4 group hue)",
+      "recommended": "distribution_hist_kde",
+      "alternatives": ["box_violin_strip"],
+      "encoding_guidance": "Show histogram density with KDE overlay and median/mean reference markers; apply log10 scale only if strictly positive and strongly skewed (|skew| > 1.5), or disclose zero/negative guard.",
+      "rejected": [
+        {
+          "chart": "mean_sd_bar_only",
+          "reason": "Mean +/- SD alone misrepresents skewed or multimodal distributions and can suggest impossible negative values."
+        }
+      ]
+    },
+    {
+      "id": "time_or_ordered_trend",
+      "goal": "time_trend",
+      "data_signature": "1 datetime or ordered numeric x variable + 1 continuous outcome (+ optional <=6 series)",
+      "recommended": "line_trend_ci",
+      "alternatives": ["scatter_regression"],
+      "encoding_guidance": "Map ordered time/dose to x position, outcome to y position, differentiate series with CVD-safe color + linestyle + marker, shade explicit 95% CI or SD ribbon.",
+      "rejected": [
+        {
+          "chart": "grouped_bar_for_time_series",
+          "reason": "Side-by-side bars fragment temporal continuity and clutter multi-series trends."
+        },
+        {
+          "chart": "3d_ribbon_or_3d_bar",
+          "reason": "3D perspective distortion prevents accurate value reading and causes occlusion."
+        }
+      ]
+    },
+    {
+      "id": "multivariate_correlation_structure",
+      "goal": "multivariate_correlation",
+      "data_signature": "3+ continuous variables",
+      "recommended": "correlation_heatmap",
+      "alternatives": ["pca_biplot"],
+      "encoding_guidance": "Use CVD-safe diverging colormap (RdBu_r / PuOr / BrBG) centered strictly at 0 with [-1, 1] colorbar, annotate exact r/rho values with luminance-adaptive text contrast and significance markers.",
+      "rejected": [
+        {
+          "chart": "rainbow_or_jet_heatmap",
+          "reason": "Rainbow/jet colormaps are non-monotonic in luminance, create false visual boundaries, and fail for color-vision-deficient and grayscale readers."
+        },
+        {
+          "chart": "radar_or_spider_chart",
+          "reason": "Polygon area depends arbitrarily on axis ordering and non-zero center scales mislead visual comparison."
+        }
+      ]
+    },
+    {
+      "id": "multivariate_group_separation",
+      "goal": "multivariate_separation",
+      "data_signature": "3+ continuous features + 1 categorical class label",
+      "recommended": "pca_biplot",
+      "alternatives": ["correlation_heatmap", "box_violin_strip"],
+      "encoding_guidance": "Standardize features (z-score) before PCA when units differ; label PC1/PC2 explained variance %; use CVD-safe color + marker shape per class and show top feature loadings.",
+      "rejected": [
+        {
+          "chart": "unstandardized_pca_on_mixed_units",
+          "reason": "Without standardization, variables with larger numeric units dominate PC1 purely due to scale."
+        }
+      ]
+    },
+    {
+      "id": "high_cardinality_ranking",
+      "goal": "ranking_comparison",
+      "data_signature": "1 categorical variable (>8 levels) + 1 numeric metric",
+      "recommended": "horizontal_ranking",
+      "alternatives": ["grouped_bar_with_points"],
+      "encoding_guidance": "Sort descending, use horizontal bars/lollipops anchored at 0 so category labels read horizontally without overlap; aggregate tail beyond top-K into explicit 'Other (k=...)' if >15 categories.",
+      "rejected": [
+        {
+          "chart": "vertical_bar_with_cramped_labels",
+          "reason": "Rotated or overlapping x-axis labels degrade readability when scaled to single-column journal width."
+        },
+        {
+          "chart": "pie_chart_many_slices",
+          "reason": "Pie charts with >5 slices fail angle comparison and require unreadable leader lines."
+        }
+      ]
+    },
+    {
+      "id": "part_to_whole_composition",
+      "goal": "composition",
+      "data_signature": "1 grouping category + 1 composition category (<=6 parts) summing to 100%",
+      "recommended": "stacked_composition",
+      "alternatives": ["horizontal_ranking"],
+      "encoding_guidance": "Use 100% normalized stacked bars with common baseline comparison, CVD-safe palette + subtle hatches for grayscale legibility, and direct % annotations.",
+      "rejected": [
+        {
+          "chart": "multiple_pie_charts",
+          "reason": "Comparing slice angles across separate pies is far less accurate than aligned stacked bar lengths."
+        }
+      ]
+    },
+    {
+      "id": "effect_size_and_ci_summary",
+      "goal": "effect_summary",
+      "data_signature": "Multiple models, predictors, or contrasts with point estimates and 95% CIs",
+      "recommended": "forest_effect",
+      "alternatives": ["grouped_bar_with_points"],
+      "encoding_guidance": "Plot point estimate + horizontal 95% CI whiskers against explicit vertical null reference line (0 for differences/betas, 1 for ratios) with right-hand numeric estimate [CI] column.",
+      "rejected": [
+        {
+          "chart": "bar_chart_of_ratios_or_signed_betas",
+          "reason": "Bars imply count/magnitude from zero and visually obscure symmetric positive/negative intervals around null."
+        }
+      ]
+    }
+  ]
+}
